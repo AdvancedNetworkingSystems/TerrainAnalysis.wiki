@@ -1,10 +1,11 @@
 # How to install, setup and populate the spatial database
  
-1. Install the latest version of postgresql with the postgis extension for your system
+1. Install the latest version of postgresql with the postgis extension for your system then install [pgpointcloud](https://github.com/pgpointcloud/pointcloud)
 
 ```bash
 apt install postgresql-10-postgis-2.4 postgis postgresql-server-dev-10
 ```
+
 2. Create the lidar tables and the extensions in the postgis db:
 ```SQL
 CREATE EXTENSION postgis;
