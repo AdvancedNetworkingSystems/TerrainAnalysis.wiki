@@ -110,7 +110,8 @@ $BODY$
   LANGUAGE plpgsql IMMUTABLE
   COST 100;
 ```
-and ```
+and 
+```
 CREATE OR REPLACE FUNCTION public.st_srid(geometry)
   RETURNS integer AS
 '$libdir/postgis-2.4', 'LWGEOM_get_srid'
