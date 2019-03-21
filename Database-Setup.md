@@ -19,6 +19,8 @@ Then create the db:
 ```
 createdb -O dboperator terrain_ans
 ```
+3. Install pgpointcloud by following the project wiki:
+[https://github.com/pgpointcloud/pointcloud](https://github.com/pgpointcloud/pointcloud)
 3. Create the lidar tables and the extensions in the postgis db:
 ```SQL
 CREATE EXTENSION postgis;
