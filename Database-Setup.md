@@ -5,8 +5,21 @@
 ```bash
 apt install postgresql-10-postgis-2.4 postgis postgresql-server-dev-10
 ```
+2. Create an user for the database and a db assosciated to id:
 
-2. Create the lidar tables and the extensions in the postgis db:
+First log in as the postgres root user
+```
+sudo su - postgres
+```
+Then create a new role:
+```
+createuser --pwprompt dboperator
+```
+Then create the db:
+```
+createdb -O dboperator terrain_ans
+```
+3. Create the lidar tables and the extensions in the postgis db:
 ```SQL
 CREATE EXTENSION postgis;
 CREATE EXTENSION pointcloud;
