@@ -11,9 +11,9 @@ First log in as the postgres root user
 ```
 sudo su - postgres
 ```
-Then create a new role:
+Then create a new role and grant it the superuser privileges (needed to create extensions):
 ```
-createuser --pwprompt dboperator
+createuser --pwprompt -s dboperator
 ```
 Then create the db:
 ```
