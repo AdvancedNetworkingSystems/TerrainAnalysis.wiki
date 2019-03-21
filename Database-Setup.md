@@ -88,3 +88,32 @@ The file toscana.json contains the example pipeline for the Tuscanian lidar data
 shp2pgsql -s 4326 -I ~/osm/lyon/gis.osm_buildings_a_free_1.shp  lyon_buildings | sudo -u postgres psql
 shp2pgsql -s 4326 -I ~/osm/centro_italy/gis.osm_buildings_a_free_1.shp  centro_buildings | sudo -u postgres psql
 ```
+8.
+Create the following helper postgres functions:
+```
+CREATE OR REPLACE FUNCTION public.st_buffer_meters(
+    geometry,
+    double precision)
+  RETURNS geometry AS
+$BODY$
+DECLARE
+orig_srid int;
+utm_srid int;
+ 
+BEGIN
+orig_srid:= ST_SRID($1);
+utm_srid:= utmzone(ST_Centroid($1));
+ 
+RETURN ST_transform(ST_Buffer(ST_transform($1, utm_srid), $2), orig_srid);
+END;
+$BODY$
+  LANGUAGE plpgsql IMMUTABLE
+  COST 100;
+```
+and ```
+CREATE OR REPLACE FUNCTION public.st_srid(geometry)
+  RETURNS integer AS
+'$libdir/postgis-2.4', 'LWGEOM_get_srid'
+  LANGUAGE c IMMUTABLE STRICT
+  COST 5;
+```
