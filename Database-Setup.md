@@ -112,9 +112,29 @@ $BODY$
 ```
 and 
 ```
-CREATE OR REPLACE FUNCTION public.st_srid(geometry)
+
+CREATE OR REPLACE FUNCTION public.utmzone(geometry)
   RETURNS integer AS
-'$libdir/postgis-2.4', 'LWGEOM_get_srid'
-  LANGUAGE c IMMUTABLE STRICT
-  COST 5;
+$BODY$
+DECLARE
+geomgeog geometry;
+zone int;
+pref int;
+ 
+BEGIN
+geomgeog:= ST_Transform($1,4326);
+ 
+IF (ST_Y(geomgeog))>0 THEN
+pref:=32600;
+ELSE
+pref:=32700;
+END IF;
+ 
+zone:=floor((ST_X(geomgeog)+180)/6)+1;
+ 
+RETURN zone+pref;
+END;
+$BODY$
+  LANGUAGE plpgsql IMMUTABLE
+  COST 100;
 ```
